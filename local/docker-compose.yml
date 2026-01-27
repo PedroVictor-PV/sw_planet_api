@@ -1,18 +1,18 @@
-  version: '3.8'
-  services:
-    starwars-local:
-      image: mysql:latest
-      container_name: starwars-db
-      environment:
-        - MYSQL_ROOT_PASSWORD=mysql
-        - MYSQL_DATABASE=starwars
-        - MYSQL_USER=mysql
-        - MYSQL_PASSWORD=mysql
-      ports:
-        - "3306:3306"
-      volumes:
-        - mysql-data-starwars:/var/lib/mysql
-      restart: always
+# docker-compose.yml
+version: '3.8'
 
-  volumes:
-    mysql-data-starwars:
+services:
+  postgres-stawars-local:
+    image: postgres:latest
+    container_name: postgres-starwars-local #
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data-starwars:/var/lib/postgresql
+
+    restart: always
+
+volumes:
+  postgres-data-starwars:
